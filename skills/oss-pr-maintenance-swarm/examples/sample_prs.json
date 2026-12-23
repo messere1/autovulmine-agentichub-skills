@@ -1,0 +1,32 @@
+{
+  "prs": [
+    {
+      "repo": "org/core",
+      "number": 101,
+      "mergeable": "CONFLICTING",
+      "human_review_comments": 0,
+      "ci_state": "SUCCESS"
+    },
+    {
+      "repo": "org/cli",
+      "number": 55,
+      "mergeable": "MERGEABLE",
+      "human_review_comments": 2,
+      "ci_state": "SUCCESS"
+    },
+    {
+      "repo": "org/gateway",
+      "number": 88,
+      "mergeable": "MERGEABLE",
+      "human_review_comments": 0,
+      "ci_state": "FAILURE"
+    },
+    {
+      "repo": "org/docs",
+      "number": 12,
+      "mergeable": "MERGEABLE",
+      "human_review_comments": 0,
+      "ci_state": "SUCCESS"
+    }
+  ]
+}

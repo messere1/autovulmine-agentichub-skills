@@ -1,0 +1,23 @@
+{
+  "zero_sharing_isolation": true,
+  "candidates": [
+    {
+      "id": "CAND-1",
+      "cwe": "CWE-22",
+      "file": "server/files.py",
+      "line": 88,
+      "sink": "Path.read_text",
+      "reviewer_verdict": "confirmed",
+      "poc_passed": true
+    },
+    {
+      "id": "CAND-2",
+      "cwe": "CWE-79",
+      "file": "ui/render.ts",
+      "line": 14,
+      "sink": "textContent",
+      "reviewer_verdict": "false_positive",
+      "poc_passed": false
+    }
+  ]
+}

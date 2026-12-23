@@ -1,0 +1,121 @@
+{
+  "CWE-89": {
+    "name": "SQL Injection",
+    "minimal_fix": "Replace string interpolation/concatenation with parameterized queries or ORM bind parameters; strictly allowlist dynamic identifiers (ORDER BY column/direction).",
+    "pitfalls": [
+      "Escaping quotes manually instead of binding parameters",
+      "Forgetting ORDER BY / LIMIT / table identifier allowlists"
+    ],
+    "verification": [
+      "Business regression: legitimate queries return identical rows",
+      "Security regression: payload `' OR '1'='1` does not alter query predicate or leak rows"
+    ]
+  },
+  "CWE-78": {
+    "name": "OS Command Injection",
+    "minimal_fix": "Pass argv as a list with shell execution disabled; validate arguments against strict allowlists and reject metacharacters or option injection (`--`).",
+    "pitfalls": [
+      "Blacklist filtering spaces or semicolons while keeping shell interpolation",
+      "Passing unvalidated user flags starting with `-` to binaries"
+    ],
+    "verification": [
+      "Business regression: normal command invocation succeeds",
+      "Security regression: payload with `;` or `$()` never spawns extra commands"
+    ]
+  },
+  "CWE-22": {
+    "name": "Path Traversal / ZipSlip",
+    "minimal_fix": "Resolve canonical real paths (`Path.resolve(strict=False)`), enforce `target.is_relative_to(root)`, reject symlinks escaping root, and validate archive member paths before extraction.",
+    "pitfalls": [
+      "Checking string prefix without trailing separator (`/app/data` vs `/app/data-secret`)",
+      "Validating path before opening instead of handling symlink TOCTOU"
+    ],
+    "verification": [
+      "Business regression: normal in-workspace paths work",
+      "Security regression: `../`, absolute paths, and escaping symlinks are rejected"
+    ]
+  },
+  "CWE-918": {
+    "name": "Server-Side Request Forgery (SSRF)",
+    "minimal_fix": "Enforce `http`/`https` scheme allowlist, resolve DNS and block loopback/private/link-local/metadata IP ranges (IPv4 & IPv6), and re-validate every redirect target.",
+    "pitfalls": [
+      "Only checking hostname string without resolving DNS",
+      "Allowing HTTP redirects from a public host to `169.254.169.254` or `127.0.0.1`"
+    ],
+    "verification": [
+      "Business regression: allowed external URLs fetch cleanly",
+      "Security regression: private IPs, IPv6-mapped IPv4, and redirect-to-internal are blocked"
+    ]
+  },
+  "CWE-79": {
+    "name": "Cross-Site Scripting (XSS)",
+    "minimal_fix": "Apply context-aware output encoding (HTML body, attribute, JS, URL), sanitize rich HTML with an allowlist sanitizer, and reject `javascript:`/`data:` URL schemes.",
+    "pitfalls": [
+      "Using innerHTML/v-html/dangerouslySetInnerHTML with unescaped strings",
+      "Stripping `<script>` tags with regex while leaving event handlers like `onerror`"
+    ],
+    "verification": [
+      "Business regression: benign formatting renders properly",
+      "Security regression: `<img src=x onerror=...>` is escaped or stripped"
+    ]
+  },
+  "CWE-639": {
+    "name": "Authorization Bypass Through User-Controlled Key (IDOR)",
+    "minimal_fix": "Derive tenant/owner identity strictly from authenticated server session state and scope every read/write/delete query by `(resource_id, authenticated_owner_id)`.",
+    "pitfalls": [
+      "Checking authentication without checking resource ownership",
+      "Trusting client-supplied `user_id`/`org_id` in request body or query params"
+    ],
+    "verification": [
+      "Business regression: owner can access own resources",
+      "Security regression: another authenticated user receives 403/404"
+    ]
+  },
+  "CWE-502": {
+    "name": "Deserialization of Untrusted Data",
+    "minimal_fix": "Replace unsafe binary/arbitrary-object deserializers with safe structured parsers (`json.loads`, `yaml.safe_load`) and validate against an explicit schema.",
+    "pitfalls": [
+      "Using default YAML loader instead of `safe_load`",
+      "Unpickling cache/session blobs from untrusted clients or Redis"
+    ],
+    "verification": [
+      "Business regression: valid structured payloads parse cleanly",
+      "Security regression: crafted gadget payloads raise validation error without side effects"
+    ]
+  },
+  "CWE-1236": {
+    "name": "CSV Formula Injection",
+    "minimal_fix": "Prefix cell strings beginning with `=`, `+`, `-`, `@`, tab, or CR (after leading whitespace) with a single quote (`'`) during CSV export.",
+    "pitfalls": [
+      "Ignoring leading spaces/tabs before `=`",
+      "Corrupting genuine negative numeric columns without distinguishing types"
+    ],
+    "verification": [
+      "Business regression: ordinary text and numeric exports stay readable",
+      "Security regression: `=SUM(1,2)` or `\\t+cmd` is neutralized with leading quote"
+    ]
+  },
+  "CWE-798": {
+    "name": "Hard-coded Credentials & Secret Exposure",
+    "minimal_fix": "Load secrets exclusively from environment variables or a secret manager, fail closed if unset, and redact secret fields in logs, exceptions, and `repr()`.",
+    "pitfalls": [
+      "Falling back to a static default secret string when env var is empty",
+      "Logging full HTTP Authorization headers on error"
+    ],
+    "verification": [
+      "Business regression: configured env secret authenticates normally",
+      "Security regression: missing env var fails closed and logs contain redacted markers"
+    ]
+  },
+  "CWE-1007": {
+    "name": "Trojan Source / Visually Confusable Bidi Characters",
+    "minimal_fix": "Reject or visually escape Unicode bidirectional override characters (U+202A–U+202E, U+2066–U+2069) and invisible zero-width characters in reviewed code/configs.",
+    "pitfalls": [
+      "Rendering raw source in TUI/web review modals where Bidi controls reorder visible logic"
+    ],
+    "verification": [
+      "Business regression: normal UTF-8/CJK text displays intact",
+      "Security regression: Bidi override sequences are flagged or visibly escaped"
+    ]
+  }
+}

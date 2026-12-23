@@ -1,0 +1,7 @@
+{
+  "pr_title": "update parser",
+  "base_branch": "main",
+  "has_dco_signoff": false,
+  "has_diff": true,
+  "pr_body": "Quick fix.\n-----BEGIN PRIVATE KEY-----\nDUMMY_SYNTHETIC_TEST_BLOCK\n-----END PRIVATE KEY-----"
+}

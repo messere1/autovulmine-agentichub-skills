@@ -1,0 +1,18 @@
+{
+  "findings": [
+    {
+      "id": "VULN-101",
+      "repo": "example-org/order-service",
+      "file": "app/orders.py",
+      "line": 42,
+      "cwe": "CWE-89",
+      "severity": "high",
+      "status": "verified_fixed",
+      "title": "SQL injection in order lookup query",
+      "summary": "Unsanitized order_id concatenated into SQL query; fixed with parameterized query.",
+      "poc_verified": true,
+      "patch_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "timestamp_ms": 1766400000000
+    }
+  ]
+}

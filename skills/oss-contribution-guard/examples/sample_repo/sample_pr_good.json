@@ -1,0 +1,7 @@
+{
+  "pr_title": "fix(parser): reject symlink escape in path resolver",
+  "base_branch": "develop",
+  "has_dco_signoff": true,
+  "has_diff": true,
+  "pr_body": "## Summary\nReject symlinks that resolve outside the repository boundary.\n\n## Linked Issue\nFixes #42\n\n## Verification\nRan `ruff check` and `pytest -q` (12 passed)."
+}
